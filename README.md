@@ -124,7 +124,7 @@ El grafo usa `interrupt()` de LangGraph con un checkpointer SQLite para pausar y
 ## Seguridad y control de uso
 
 - **Login con Google** y correo verificado obligatorio. Cada usuario ve solo sus propios documentos y resultados (los prefijos del bucket incluyen el identificador del usuario).
-- **Cuotas**: 10 corridas por usuario por día y 100 globales por día (`NUEVAMENTE_MAX_CORRIDAS_DIA`, `NUEVAMENTE_MAX_CORRIDAS_GLOBAL_DIA`). En Community Cloud el contador se reinicia cuando la app reinicia.
+- **Cuotas**: 2 corridas por usuario por día y 100 globales por día (`NUEVAMENTE_MAX_CORRIDAS_DIA`, `NUEVAMENTE_MAX_CORRIDAS_GLOBAL_DIA`). En Community Cloud el contador se reinicia cuando la app reinicia.
 - **Límites de entrada**: tamaño máximo de documento (15 MB por defecto) y de longitud del tema y de las modificaciones.
 - **Validadores**: sanitización de entradas y heurística contra *prompt injection*.
 - **Guardia de red**: allowlist de dominios de salida (Groq, Hugging Face, Cohere y el endpoint regional de OCI Object Storage).
@@ -182,7 +182,7 @@ COHERE_API_KEY=tu_clave
 OCI_LOCAL_DEV=1
 
 # Opcionales
-NUEVAMENTE_MAX_CORRIDAS_DIA=10
+NUEVAMENTE_MAX_CORRIDAS_DIA=2
 NUEVAMENTE_MAX_CORRIDAS_GLOBAL_DIA=100
 ```
 

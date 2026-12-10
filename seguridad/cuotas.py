@@ -4,7 +4,7 @@ seguridad/cuotas.py
 Cuotas de uso por día (app pública): protegen la cuota compartida de Groq y
 Cohere para que un solo usuario no se la agote a los demás.
 
-  - Corridas por usuario por día   (NUEVAMENTE_MAX_CORRIDAS_DIA, default 5)
+  - Corridas por usuario por día   (NUEVAMENTE_MAX_CORRIDAS_DIA, default 2)
   - Corridas globales por día      (NUEVAMENTE_MAX_CORRIDAS_GLOBAL_DIA, default 100)
 
 Una "corrida" es una ejecución del pipeline: se consume cuando el usuario
@@ -27,7 +27,7 @@ import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
 
-LIMITE_USUARIO_POR_DEFECTO = 10
+LIMITE_USUARIO_POR_DEFECTO = 2
 LIMITE_GLOBAL_POR_DEFECTO = 100
 
 
@@ -113,12 +113,12 @@ def consumir_corrida(
                 raise ErrorCuota(
                     "CUOTA_USUARIO",
                     f"Alcanzaste el máximo de {tope_usuario} corridas por día. "
-                    "Volvé a probar mañana.",
+                    "Vuelve a intentarlo mañana.",
                 )
             if total >= tope_global:
                 raise ErrorCuota(
                     "CUOTA_GLOBAL",
-                    "NuevaMente alcanzó el límite de uso de hoy. Volvé a probar mañana.",
+                    "NuevaMente alcanzó el límite de uso de hoy. Vuelve a intentarlo mañana.",
                 )
 
             con.execute(
