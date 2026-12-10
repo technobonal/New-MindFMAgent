@@ -5,7 +5,7 @@ Cuotas de uso por día (app pública): protegen la cuota compartida de Groq y
 Cohere para que un solo usuario no se la agote a los demás.
 
   - Corridas por usuario por día   (NUEVAMENTE_MAX_CORRIDAS_DIA, default 2)
-  - Corridas globales por día      (NUEVAMENTE_MAX_CORRIDAS_GLOBAL_DIA, default 100)
+  - Corridas globales por día      (NUEVAMENTE_MAX_CORRIDAS_GLOBAL_DIA, default 20)
 
 Una "corrida" es una ejecución del pipeline: se consume cuando el usuario
 confirma "¿Ejecutar?" (ahí arrancan los costos: embeddings y LLM). Buscar un
@@ -28,7 +28,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 
 LIMITE_USUARIO_POR_DEFECTO = 2
-LIMITE_GLOBAL_POR_DEFECTO = 100
+LIMITE_GLOBAL_POR_DEFECTO = 20
 
 
 class ErrorCuota(Exception):
